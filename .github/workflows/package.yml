@@ -10,6 +10,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -18,11 +20,13 @@ jobs:
 
       - name: Install build dependencies
         run: |
-          python -m pip install --upgrade pip flit
+          python -m pip install --upgrade pip build
 
-      - name: Build and publish
+      - name: Build package
         run: |
-          flit publish
-        env:
-          FLIT_USERNAME: __token__
-          FLIT_PASSWORD: ${{ secrets.PYPI_TOKEN }}
+          python -m build
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          password: ${{ secrets.PYPI_TOKEN }}

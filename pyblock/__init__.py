@@ -31,7 +31,10 @@ References:
 from __future__ import annotations
 
 __author__ = """James S. Spencer"""
-__version__ = "0.6"
+try:
+    from pyblock._version import __version__
+except ImportError:
+    __version__ = "0.0.0+unknown"
 __copyright__ = "Copyright 2021, James S. Spencer"
 __license__ = "BSD-3-Clause"
 __status__ = "Production"
